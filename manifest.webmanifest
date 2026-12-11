@@ -1,0 +1,11 @@
+{
+  "name": "NumberTrack",
+  "short_name": "NumberTrack",
+  "description": "Smart number lookup and consent-based location sharing",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080a15",
+  "theme_color": "#090b18",
+  "icons": [{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}
