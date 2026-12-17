@@ -1,0 +1,6 @@
+create table if not exists petrol_entries(id uuid primary key, user_id uuid not null references auth.users(id), entry_date date not null, petrol_amount numeric not null check(petrol_amount>=0), kilometres numeric not null check(kilometres>=0), place text not null, notes text, created_at timestamptz not null default now(), updated_at timestamptz not null default now(), deleted boolean not null default false);
+alter table petrol_entries enable row level security;
+create policy own_petrol on petrol_entries for all to authenticated using (auth.uid()=user_id) with check (auth.uid()=user_id);
+create table if not exists work_entries(id uuid primary key, user_id uuid not null references auth.users(id), entry_date date not null, work_description text not null, customer_name text not null, status text not null check(status in ('Completed','Pending','In Progress')), place text not null, notes text, created_at timestamptz not null default now(), updated_at timestamptz not null default now(), deleted boolean not null default false);
+alter table work_entries enable row level security;
+create policy own_work on work_entries for all to authenticated using (auth.uid()=user_id) with check (auth.uid()=user_id);
